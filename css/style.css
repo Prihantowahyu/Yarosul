@@ -2215,3 +2215,98 @@ body.fullscreen-mode.book-active .floating-exit-fullscreen-btn {
   font-size: 12px;
 }
 
+/* ==========================================
+   TOC Search & Digital Shortcuts
+   ========================================== */
+.toc-search-wrap {
+  position: sticky;
+  top: 0;
+  background: var(--color-card);
+  padding: 2px 0 10px;
+  z-index: 2;
+}
+
+.toc-search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  outline: none;
+}
+
+.toc-search-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-soft);
+}
+
+.toc-section-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-text-muted);
+  margin: 12px 4px 6px;
+}
+
+/* Card Copy Button */
+.card-copy-btn {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.card-copy-btn:active {
+  transform: scale(0.94);
+}
+
+.card-copy-btn.copied {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* PWA Update Banner */
+.sw-update-banner {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2500;
+  font-size: 12.5px;
+  font-weight: 600;
+  max-width: calc(100vw - 24px);
+}
+
+.sw-update-btn {
+  background: var(--color-gold);
+  color: #08241c;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+

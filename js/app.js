@@ -891,6 +891,65 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // Mode 2: Digital Text & Interactive Tasbih
   // ==========================================
+  const digitalScrollPositions = JSON.parse(localStorage.getItem('yarosul_digital_scroll') || '{}');
+  let digitalScrollTimer = null;
+
+  digitalContentArea.addEventListener('scroll', () => {
+    clearTimeout(digitalScrollTimer);
+    digitalScrollTimer = setTimeout(() => {
+      digitalScrollPositions[state.digitalTab] = digitalContentArea.scrollTop;
+      localStorage.setItem('yarosul_digital_scroll', JSON.stringify(digitalScrollPositions));
+    }, 150);
+  });
+
+  function createCopyButton(item) {
+    const btn = document.createElement('button');
+    btn.className = 'card-copy-btn';
+    btn.type = 'button';
+    btn.title = 'Salin teks Arab, Latin & Terjemahan';
+    btn.innerHTML = '📋 Salin';
+
+    btn.addEventListener('click', async () => {
+      const parts = [
+        item.title,
+        item.subtitle ? `(${item.subtitle})` : '',
+        '',
+        item.arabic || '',
+        item.latin || '',
+        item.translation ? `Artinya:\n${item.translation}` : '',
+        '— Aplikasi Dzikir Ya Rosul'
+      ].filter(Boolean);
+      const text = parts.join('\n\n');
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        btn.classList.add('copied');
+        btn.innerHTML = '✓ Disalin';
+        triggerHaptic('tap');
+        showToast(`"${item.title}" disalin ke clipboard`);
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = '📋 Salin';
+        }, 1800);
+      } catch (e) {
+        showToast('Gagal menyalin teks');
+      }
+    });
+
+    return btn;
+  }
+
   function switchDigitalTab(tabId) {
     stopAllAudio();
     state.digitalTab = tabId;
@@ -901,7 +960,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     renderDigitalContent(tabId);
-    digitalContentArea.scrollTop = 0;
+    const savedScroll = digitalScrollPositions[tabId] || 0;
+    requestAnimationFrame(() => {
+      digitalContentArea.scrollTop = savedScroll;
+    });
   }
 
   function renderDigitalContent(tabId) {
@@ -987,6 +1049,11 @@ document.addEventListener('DOMContentLoaded', () => {
         switchMode('book');
         loadBookPage(page, true);
       });
+
+      const headerRow = card.querySelector('.card-header-row');
+      if (headerRow) {
+        headerRow.appendChild(createCopyButton(item));
+      }
 
       // Event listeners for counter
       if (item.count > 1) {
@@ -1074,6 +1141,10 @@ document.addEventListener('DOMContentLoaded', () => {
         switchMode('book');
         loadBookPage(page, true);
       });
+      const headerRow = card.querySelector('.card-header-row');
+      if (headerRow) {
+        headerRow.appendChild(createCopyButton(item));
+      }
       digitalContentArea.appendChild(card);
     });
   }
@@ -1126,6 +1197,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="latin-box">${item.latin.replace(/\n/g, '<br><br>')}</div>
           <div class="trans-box">${item.translation.replace(/\n/g, '<br><br>')}</div>
         `;
+        const headerRow = card.querySelector('.card-header-row');
+        if (headerRow) {
+          headerRow.appendChild(createCopyButton(item));
+        }
       }
 
       digitalContentArea.appendChild(card);
@@ -1329,36 +1404,186 @@ document.addEventListener('DOMContentLoaded', () => {
     triggerHaptic('tap');
   }
 
+  const DIGITAL_SECTIONS = [
+    { tab: 'ratib', icon: '📿', title: 'Ratibul Haddad Lengkap', subtitle: 'Dzikir & Wirid Interaktif' },
+    { tab: 'doa_ratib', icon: '🤲', title: 'Doa Ratibul Haddad', subtitle: 'Doa Munajat & Penutup' },
+    { tab: 'doa_pilihan', icon: '📖', title: 'Doa & Dzikir Pilihan', subtitle: 'Niat & Doa Menuntut Ilmu, Dzikir Jalalah' },
+    { tab: 'yasin', icon: '✨', title: 'Surat Yasin (83 Ayat)', subtitle: 'Teks Arab, Latin, Arti & Audio' },
+    { tab: 'waqiah', icon: '🌟', title: "Surat Al-Waqi'ah (96 Ayat)", subtitle: 'Teks Arab, Latin, Arti & Audio' },
+    { tab: 'fadhilah', icon: '💎', title: 'Fadhilah & Biografi', subtitle: 'Keutamaan & Riwayat Shohibur Ratib' },
+    { tab: 'pengantar', icon: '📜', title: 'Sambutan Pengasuh', subtitle: 'KH. Masykur Hafidh' }
+  ];
+
+  function openDigitalTarget(tabId, cardId = null) {
+    closeModals();
+    if (state.activeMode !== 'digital') {
+      switchMode('digital');
+    }
+    switchDigitalTab(tabId);
+    if (cardId) {
+      setTimeout(() => {
+        const target = document.getElementById(cardId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    }
+    triggerHaptic('tap');
+  }
+
   function renderTocChapters() {
     const tocList = document.getElementById('tocList');
     if (!tocList) return;
     tocList.innerHTML = '';
 
-    YAROSUL_DATA.chapters.forEach(ch => {
-      const item = document.createElement('div');
-      item.className = 'toc-item';
-      item.innerHTML = `
-        <div class="toc-item-left">
-          <span class="toc-icon">${ch.icon}</span>
-          <div>
-            <div class="toc-title">${ch.title}</div>
-            <div class="toc-category">${ch.category}</div>
-          </div>
-        </div>
-        <div class="toc-pages">Hal ${ch.pageStart}${ch.pageEnd > ch.pageStart ? ` - ${ch.pageEnd}` : ''}</div>
-      `;
+    const searchWrap = document.createElement('div');
+    searchWrap.className = 'toc-search-wrap';
+    searchWrap.innerHTML = `<input type="search" id="tocSearchInput" class="toc-search-input" placeholder="🔍 Cari bab, doa, niat, atau dzikir..." autocomplete="off">`;
+    tocList.appendChild(searchWrap);
 
-      item.addEventListener('click', () => {
-        closeModals();
-        loadBookPage(ch.pageStart, true);
-        if (state.activeMode !== 'book') {
-          switchMode('book');
+    const resultsContainer = document.createElement('div');
+    tocList.appendChild(resultsContainer);
+
+    function renderItems(query = '') {
+      const q = query.trim().toLowerCase();
+      resultsContainer.innerHTML = '';
+
+      // 1. Digital Mode Sections
+      const matchedDigital = DIGITAL_SECTIONS.filter(s =>
+        !q || s.title.toLowerCase().includes(q) || s.subtitle.toLowerCase().includes(q)
+      );
+      if (matchedDigital.length > 0) {
+        const label = document.createElement('div');
+        label.className = 'toc-section-label';
+        label.textContent = 'Mode Teks Digital';
+        resultsContainer.appendChild(label);
+
+        matchedDigital.forEach(sec => {
+          const item = document.createElement('div');
+          item.className = 'toc-item';
+          item.innerHTML = `
+            <div class="toc-item-left">
+              <span class="toc-icon">${sec.icon}</span>
+              <div>
+                <div class="toc-title">${sec.title}</div>
+                <div class="toc-category">${sec.subtitle}</div>
+              </div>
+            </div>
+            <div class="toc-pages">Digital</div>
+          `;
+          item.addEventListener('click', () => openDigitalTarget(sec.tab));
+          resultsContainer.appendChild(item);
+        });
+      }
+
+      // 2. Direct Doa & Dzikir items when searching
+      if (q) {
+        const matchedDoa = (YAROSUL_DATA.doaPilihan || []).filter(d =>
+          (d.title && d.title.toLowerCase().includes(q)) ||
+          (d.subtitle && d.subtitle.toLowerCase().includes(q)) ||
+          (d.translation && d.translation.toLowerCase().includes(q))
+        );
+        const matchedRatib = (YAROSUL_DATA.ratib || []).filter(r =>
+          (r.title && r.title.toLowerCase().includes(q)) ||
+          (r.translation && r.translation.toLowerCase().includes(q))
+        );
+
+        if (matchedDoa.length > 0 || matchedRatib.length > 0) {
+          const label = document.createElement('div');
+          label.className = 'toc-section-label';
+          label.textContent = 'Hasil Pencarian Doa & Dzikir';
+          resultsContainer.appendChild(label);
+
+          matchedDoa.forEach(d => {
+            const item = document.createElement('div');
+            item.className = 'toc-item';
+            item.innerHTML = `
+              <div class="toc-item-left">
+                <span class="toc-icon">📖</span>
+                <div>
+                  <div class="toc-title">${d.title}</div>
+                  <div class="toc-category">${d.subtitle || 'Doa & Dzikir Pilihan'}</div>
+                </div>
+              </div>
+              <div class="toc-pages">Buka</div>
+            `;
+            item.addEventListener('click', () => openDigitalTarget('doa_pilihan', `doa_pilihan_${d.id}`));
+            resultsContainer.appendChild(item);
+          });
+
+          matchedRatib.forEach(r => {
+            const isDoaRatib = r.id === 'r27' || r.id === 'r28';
+            const tab = isDoaRatib ? 'doa_ratib' : 'ratib';
+            const cardId = isDoaRatib ? `doa_card_${r.id}` : `ratib_card_${r.id}`;
+            const item = document.createElement('div');
+            item.className = 'toc-item';
+            item.innerHTML = `
+              <div class="toc-item-left">
+                <span class="toc-icon">${isDoaRatib ? '🤲' : '📿'}</span>
+                <div>
+                  <div class="toc-title">${r.title}</div>
+                  <div class="toc-category">${isDoaRatib ? 'Doa Ratib' : 'Ratibul Haddad'}</div>
+                </div>
+              </div>
+              <div class="toc-pages">Hal ${r.page}</div>
+            `;
+            item.addEventListener('click', () => openDigitalTarget(tab, cardId));
+            resultsContainer.appendChild(item);
+          });
         }
-        triggerHaptic('tap');
-      });
+      }
 
-      tocList.appendChild(item);
-    });
+      // 3. Book Scan Chapters
+      const matchedChapters = YAROSUL_DATA.chapters.filter(ch =>
+        !q || ch.title.toLowerCase().includes(q) || ch.category.toLowerCase().includes(q)
+      );
+      if (matchedChapters.length > 0) {
+        const label = document.createElement('div');
+        label.className = 'toc-section-label';
+        label.textContent = 'Bab Buku Scan (Hal 1 - 48)';
+        resultsContainer.appendChild(label);
+
+        matchedChapters.forEach(ch => {
+          const item = document.createElement('div');
+          item.className = 'toc-item';
+          item.innerHTML = `
+            <div class="toc-item-left">
+              <span class="toc-icon">${ch.icon}</span>
+              <div>
+                <div class="toc-title">${ch.title}</div>
+                <div class="toc-category">${ch.category}</div>
+              </div>
+            </div>
+            <div class="toc-pages">Hal ${ch.pageStart}${ch.pageEnd > ch.pageStart ? ` - ${ch.pageEnd}` : ''}</div>
+          `;
+
+          item.addEventListener('click', () => {
+            closeModals();
+            loadBookPage(ch.pageStart, true);
+            if (state.activeMode !== 'book') {
+              switchMode('book');
+            }
+            triggerHaptic('tap');
+          });
+
+          resultsContainer.appendChild(item);
+        });
+      }
+
+      if (resultsContainer.children.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">🔍</div>
+            <div class="empty-state-text">Tidak ada hasil untuk "${query}"</div>
+            <div class="empty-state-sub">Coba kata kunci lain seperti "ilmu", "jalalah", atau "yasin".</div>
+          </div>
+        `;
+      }
+    }
+
+    renderItems('');
+    const searchInput = searchWrap.querySelector('#tocSearchInput');
+    searchInput.addEventListener('input', (e) => renderItems(e.target.value));
   }
 
   function renderTocThumbnails() {
@@ -2011,11 +2236,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function showUpdateBanner() {
+    if (document.getElementById('swUpdateBanner')) return;
+    const banner = document.createElement('div');
+    banner.id = 'swUpdateBanner';
+    banner.className = 'sw-update-banner';
+    banner.innerHTML = `
+      <span>✨ Versi baru aplikasi tersedia</span>
+      <button type="button" class="sw-update-btn" id="swReloadBtn">Muat Ulang</button>
+    `;
+    document.body.appendChild(banner);
+    banner.querySelector('#swReloadBtn').addEventListener('click', () => {
+      window.location.reload();
+    });
+  }
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js')
         .then(reg => {
           console.log('ServiceWorker registered:', reg.scope);
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner();
+              }
+            });
+          });
         })
         .catch(err => {
           console.log('ServiceWorker registration skipped:', err);
