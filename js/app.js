@@ -911,6 +911,8 @@ document.addEventListener('DOMContentLoaded', () => {
       renderRatibSection();
     } else if (tabId === 'doa_ratib') {
       renderDoaRatibSection();
+    } else if (tabId === 'doa_pilihan') {
+      renderDoaPilihanSection();
     } else if (tabId === 'yasin') {
       renderQuranSection(YAROSUL_DATA.yasin, 'Surat Yasin', 'سُوْرَةُ يٰسٓ', '83 Ayat - Makkiyyah', 6);
     } else if (tabId === 'waqiah') {
@@ -1072,6 +1074,60 @@ document.addEventListener('DOMContentLoaded', () => {
         switchMode('book');
         loadBookPage(page, true);
       });
+      digitalContentArea.appendChild(card);
+    });
+  }
+
+  // 2b. Doa & Dzikir Pilihan (Niat & Doa Menuntut Ilmu, Dzikir Jalalah Penguat Iman)
+  function renderDoaPilihanSection() {
+    const hero = document.createElement('div');
+    hero.className = 'section-hero-card';
+    hero.innerHTML = `
+      <div class="hero-arabic-title">أَدْعِيَةٌ وَأَذْكَارٌ</div>
+      <div class="hero-title">Doa & Dzikir Pilihan</div>
+      <div class="hero-desc">Niat & Doa Menuntut Ilmu serta Dzikir Jalalah Penguat Iman (Kitab Dzikir & Do'a Rihabul Ihsan)</div>
+    `;
+    digitalContentArea.appendChild(hero);
+
+    const bismillah = document.createElement('div');
+    bismillah.className = 'bismillah-card';
+    bismillah.innerHTML = `<div class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+    digitalContentArea.appendChild(bismillah);
+
+    const items = YAROSUL_DATA.doaPilihan || [];
+    items.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.id = `doa_pilihan_${item.id}`;
+
+      if (item.category === 'jalalah_intro') {
+        card.innerHTML = `
+          <div class="card-header-row">
+            <div class="card-num-badge">${item.badge}</div>
+            <div>
+              <div class="card-title-text" style="font-size:16px; font-weight:800; color:var(--color-primary);">${item.title}</div>
+              ${item.subtitle ? `<div style="font-size:12px; color:var(--color-text-muted); margin-top:2px;">${item.subtitle}</div>` : ''}
+            </div>
+          </div>
+          <div style="font-size: 14px; line-height: 1.75; color: var(--color-text); margin-top: 8px;">
+            ${item.description}
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="card-header-row">
+            <div class="card-num-badge">${item.badge}</div>
+            <div style="flex:1;">
+              <div class="card-title-text" style="font-size:15px; font-weight:800; color:var(--color-primary);">${item.title}</div>
+              ${item.subtitle ? `<div style="font-size:11.5px; color:var(--color-text-muted); margin-top:2px;">${item.subtitle}</div>` : ''}
+            </div>
+          </div>
+          <div class="arabic-box" style="font-size:calc(var(--arabic-size) * 1.05);">${item.arabic.replace(/\n/g, '<br><br>')}</div>
+          <div class="latin-box">${item.latin.replace(/\n/g, '<br><br>')}</div>
+          <div class="trans-box">${item.translation.replace(/\n/g, '<br><br>')}</div>
+        `;
+      }
+
       digitalContentArea.appendChild(card);
     });
   }

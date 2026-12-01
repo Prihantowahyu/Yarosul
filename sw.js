@@ -1,5 +1,5 @@
-// YA ROSUL - Progressive Web App Service Worker (v7)
-const CACHE_NAME = 'yarosul-pwa-v7';
+// YA ROSUL - Progressive Web App Service Worker (v8)
+const CACHE_NAME = 'yarosul-pwa-v8';
 
 // Core app files - always try network first so updates are instant
 const CORE_FILES = [

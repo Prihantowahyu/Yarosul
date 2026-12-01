@@ -337,5 +337,99 @@ const YAROSUL_DATA = {
     "content": "Buku Dzikir & Ta'lim 'YA ROSUL' diterbitkan oleh Pondok Pesantren Salafiyah Nurul Huda, Pajaran - Poncokusumo Malang Jawa Timur.\nDiasuh oleh KH. Masykur Hafidh.\nSanad muttasil tersambung dari Hadhratus Syeikh Al-Arif Billah Al-Wali KH. Abdul Hamid bin Abdulloh bin Umar Pasuruan hingga kepada Shohibur Ratib Al-Habib Abdullah bin Alawi Al-Haddad dan bersambung kepada Baginda Rasulullah SAW."
   }
 ],
-  pengantar: "Bismillahir Rahmanir Rahim.\nSegala puji bagi Allah atas segala curahan nikmat, taufik dan hidayah-Nya. Shalawat dan salam semoga selalu mengalir deras keharibaan Rasulullah SAW beserta keluarga, sahabat dan pengikut setia beliau hingga akhir zaman.\n\nKaum muslimin pencinta dzikir dan shalawat, khususnya pecinta Rotibul Haddad yang dirahmati Allah dimanapun Anda berada:\nBuku kecil ini berisikan bacaan-bacaan Al-Qur'an dan dzikir Rotib Al Haddad yang telah diamalkan secara istiqomah oleh salafunas sholeh di sepanjang zaman.\n\nAmalkanlah Rotib Al Haddad ini dengan khusyuk dan istiqomah, baik dalam keadaan berdiri, duduk, maupun berbaring. Dengan harapan kita semua mendapatkan barakah, keselamatan, dan keberkahan hidup dunia akhirat."
+  pengantar: "Bismillahir Rahmanir Rahim.\nSegala puji bagi Allah atas segala curahan nikmat, taufik dan hidayah-Nya. Shalawat dan salam semoga selalu mengalir deras keharibaan Rasulullah SAW beserta keluarga, sahabat dan pengikut setia beliau hingga akhir zaman.\n\nKaum muslimin pencinta dzikir dan shalawat, khususnya pecinta Rotibul Haddad yang dirahmati Allah dimanapun Anda berada:\nBuku kecil ini berisikan bacaan-bacaan Al-Qur'an dan dzikir Rotib Al Haddad yang telah diamalkan secara istiqomah oleh salafunas sholeh di sepanjang zaman.\n\nAmalkanlah Rotib Al Haddad ini dengan khusyuk dan istiqomah, baik dalam keadaan berdiri, duduk, maupun berbaring. Dengan harapan kita semua mendapatkan barakah, keselamatan, dan keberkahan hidup dunia akhirat.",
+  doaPilihan: [
+    {
+      "id": "dp1",
+      "category": "ilmu",
+      "badge": "1",
+      "title": "Niat Menuntut Ilmu",
+      "subtitle": "Ijazah Al-Habib Abdullah bin Alawi Al-Haddad (Rahimahullah)",
+      "arabic": "نَوَيْتُ التَّعَلُّمَ وَالتَّعْلِيمَ وَالتَّذَكُّرَ وَالتَّذْكِيرَ وَالنَّفْعَ وَالْإِنْتِفَاعَ وَالْإِفَادَةَ وَالْإِسْتِفَادَةَ وَالْحَثَّ عَلَى التَّمَسُّكِ بِكِتَابِ اللَّهِ وَسُنَّةِ رَسُولِهِ وَالدُّعَاءَ إِلَى الْهُدَى وَالدِّلَالَةَ عَلَى الْخَيْرِ ابْتِغَاءَ مَرْضَاتِهِ وَقُرْبِهِ وَثَوَابِهِ سُبْحَانَهُ وَتَعَالَى",
+      "latin": "Nawaitut-ta'alluma wat-ta'liima wat-tadzakkura wat-tadzkiira wan-naf'a wal-intifaa'a wal-ifaadata wal-istifaadata wal-hatstsa 'alat-tamassuki bikitaabillaahi wa sunnati rasuulihii wad-du'aa-a ilal-hudaa wad-dalaalata 'alal-khairi, ibtighaa-a mardhaatihii wa qurbihii wa tsawaabihii subhaanahuu wa ta'aalaa.",
+      "translation": "Aku berniat belajar, mengajar, mengambil peringatan, memberi peringatan, memberi manfaat, mengambil manfaat, memberi faedah, mengambil faedah, dan memotivasi untuk berpegang teguh pada kitab suci Al-Qur'an dan sunnah Rasul-Nya, mengajak kepada petunjuk (Allah), serta mengarahkan kepada kebajikan; semata-mata mengharap ridha, kedekatan, dan pahala dari Allah Subhanahu Wa Ta'ala."
+    },
+    {
+      "id": "dp2",
+      "category": "ilmu",
+      "badge": "2",
+      "title": "Doa Menuntut Ilmu",
+      "subtitle": "Sesuai Riwayat Hadits Nabi ﷺ",
+      "arabic": "رَبِّ زِدْنِي عِلْمًا وَوَسِّعْ لِي فِي رِزْقِي وَبَارِكْ لِي فِيمَا رَزَقْتَنِي وَاجْعَلْنِي مَحْبُوبًا فِي قُلُوبِ عِبَادِكَ وَعَزِيزًا فِي عُيُونِهِمْ وَاجْعَلْنِي وَجِيهًا فِي الدُّنْيَا وَالْآخِرَةِ وَمِنَ الْمُقَرَّبِينَ ۞ يَا كَثِيرَ النَّوَالِ وَيَا حَسَنَ الْفِعَالِ يَا قَائِمًا بِلَا زَوَالٍ يَا مُبْدِئًا بِلَا مِثَالٍ فَلَكَ الْحَمْدُ وَلَكَ الْمِنَّةُ وَلَكَ الشَّرَفُ عَلَى كُلِّ حَالٍ",
+      "latin": "Rabbi zidnii 'ilman wa wassi' lii fii rizqii wa baarik lii fiimaa razaqtanii, waj'alnii mahbuuban fii quluubi 'ibaadika wa 'aziizan fii 'uyuunihim, waj'alnii wajiihan fid-dunyaa wal-aakhirati wa minal-muqarrabiin. Yaa katsiiran-nawaali wa yaa hasanal-fi'aali, yaa qaa-iman bilaa zawaalin, yaa mubdi-an bilaa mitsaaalin, falakal-hamdu wa lakal-minnatu wa lakasy-syarafu 'alaa kulli haal.",
+      "translation": "Ya Allah, tambahkanlah ilmuku, luaskanlah rezekiku, dan berkahilah rezeki yang telah Engkau berikan kepadaku. Jadikanlah aku orang yang dicintai di dalam hati para hamba-Mu serta mulia dalam pandangan mereka. Jadikanlah aku orang yang terhormat di dunia dan di akhirat, serta termasuk orang-orang yang dekat dengan-Mu.\n\nWahai Dzat yang banyak pemberian-Nya, wahai Dzat yang baik perbuatan-Nya, wahai Dzat yang berdiri tegak tanpa pernah sirna, wahai Dzat yang memulai penciptaan tanpa contoh; maka hanya milik-Mu segala puji, milik-Mu segala karunia, dan milik-Mu segala kemuliaan atas segala keadaan."
+    },
+    {
+      "id": "dp3",
+      "category": "jalalah_intro",
+      "badge": "🛡️",
+      "title": "Dzikir Jalalah Penguat Iman",
+      "subtitle": "Keutamaan & Manfaat",
+      "description": "Dzikir Jalalah diamalkan untuk memperkuat iman dan Islam kita di tengah maraknya fitnah agama yang mulai merebak di mana-mana. Barang siapa membaca dzikir ini secara istiqamah, insya Allah dengan izin-Nya iman dan Islam kita akan dikuatkan hingga kita bertemu Allah Ta'ala dalam keadaan husnul khatimah."
+    },
+    {
+      "id": "dp4",
+      "category": "jalalah",
+      "badge": "1",
+      "title": "Dzikir Jalalah — Bait 1",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْمَوْجُودُ فِي كُلِّ زَمَانٍ",
+      "latin": "Laa ilaaha illallaahul-maujuudu fii kulli zamaan.",
+      "translation": "Tiada Tuhan selain Allah, Dzat yang selalu ada di setiap masa."
+    },
+    {
+      "id": "dp5",
+      "category": "jalalah",
+      "badge": "2",
+      "title": "Dzikir Jalalah — Bait 2",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْمَعْبُودُ فِي كُلِّ مَكَانٍ",
+      "latin": "Laa ilaaha illallaahul-ma'buudu fii kulli makaan.",
+      "translation": "Tiada Tuhan selain Allah, Dzat yang selalu disembah di setiap tempat."
+    },
+    {
+      "id": "dp6",
+      "category": "jalalah",
+      "badge": "3",
+      "title": "Dzikir Jalalah — Bait 3",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْمَذْكُورُ بِكُلِّ لِسَانٍ",
+      "latin": "Laa ilaaha illallaahul-madzkuuru bikulli lisaan.",
+      "translation": "Tiada Tuhan selain Allah, Dzat yang selalu disebut oleh setiap lisan."
+    },
+    {
+      "id": "dp7",
+      "category": "jalalah",
+      "badge": "4",
+      "title": "Dzikir Jalalah — Bait 4",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْمَعْرُوفُ بِالْإِحْسَانِ",
+      "latin": "Laa ilaaha illallaahul-ma'ruufu bil-ihsaan.",
+      "translation": "Tiada Tuhan selain Allah, Dzat yang dikenal dengan kebaikan-Nya."
+    },
+    {
+      "id": "dp8",
+      "category": "jalalah",
+      "badge": "5",
+      "title": "Dzikir Jalalah — Bait 5",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ كُلَّ يَوْمٍ هُوَ فِي شَأْنٍ",
+      "latin": "Laa ilaaha illallaahu kulla yaumin huwa fii sya'n.",
+      "translation": "Tiada Tuhan selain Allah, Dzat yang setiap hari senantiasa berada dalam urusan (kekuasaan)-Nya."
+    },
+    {
+      "id": "dp9",
+      "category": "jalalah",
+      "badge": "6",
+      "title": "Dzikir Jalalah — Bait 6",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ الْأَمَانُ الْأَمَانُ",
+      "latin": "Laa ilaaha illallaahul-amaanu al-amaan.",
+      "translation": "Tiada Tuhan selain Allah, berilah kami keamanan dan keselamatan."
+    },
+    {
+      "id": "dp10",
+      "category": "jalalah",
+      "badge": "🤲",
+      "title": "Doa Penutup Dzikir Jalalah",
+      "subtitle": "Lanjutan Permohonan & Shalawat Penutup",
+      "arabic": "مِنْ زَوَالِ الْإِيمَانِ، وَمِنْ فِتْنَةِ الشَّيْطَانِ ۞ يَا قَدِيمَ الْإِحْسَانِ، كَمْ لَكَ عَلَيْنَا مِنْ إِحْسَانٍ، إِحْسَانُكَ الْقَدِيمُ ۞ يَا حَنَّانُ يَا مَنَّانُ، يَا رَحِيمُ يَا رَحْمَٰنُ، يَا غَفُورُ يَا غَفَّارُ، اغْفِرْ لَنَا وَارْحَمْنَا وَأَنْتَ خَيْرُ الرَّاحِمِينَ ۞ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ",
+      "latin": "Min zawaalil-iimaani, wa min fitnatisy-syaithaan. Yaa Qadiimal-ihsaani, kam laka 'alainaa min ihsaanin, ihsaanukal-qadiim. Yaa Hannaanu yaa Mannaanu, yaa Rahiimu yaa Rahmaanu, yaa Ghafuuru yaa Ghaffaaru, ighfir lanaa warhamnaa wa anta khairur-raahimiin. Wa shallallaahu 'alaa sayyidinaa Muhammadin wa 'alaa aalihii wa shahbihii wa sallam.",
+      "translation": "(Berilah kami keamanan dan keselamatan) dari hilangnya iman dan dari godaan setan. Wahai Dzat yang tidak mempunyai permulaan dalam kebaikan-Nya, betapa banyak kebaikan-kebaikan-Mu untuk kami; sungguh kebaikan-Mu tidak berawal.\n\nWahai Dzat yang Maha Pengasih lagi Maha Pemberi nikmat, wahai Dzat yang Maha Penyayang lagi Maha Pemurah, wahai Dzat yang Maha Pengampun lagi Maha Pemaaf; ampunilah kami dan sayangilah kami, dan sesungguhnya Engkau adalah sebaik-baik Dzat yang menyayangi. Semoga Allah mencurahkan tambahan rahmat ta'zim dan kesejahteraan kepada junjungan kami Nabi Muhammad Shallallahu 'Alaihi wa Sallam beserta keluarga dan para sahabatnya."
+    }
+  ]
 };
